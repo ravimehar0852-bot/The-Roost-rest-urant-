@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>The Roost Restaurant – Inuvik, NT</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="logo" onclick="showPage('home')">
+        <span class="logo-icon">🐦</span>
+        <span>The Roost</span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home"    onclick="showPage('home');closeMenu()">Home</a></li>
+        <li><a href="#menu"    onclick="showPage('menu');closeMenu()">Menu</a></li>
+        <li><a href="#about"   onclick="showPage('about');closeMenu()">About</a></li>
+        <li><a href="#gallery" onclick="showPage('gallery');closeMenu()">Gallery</a></li>
+        <li><a href="#contact" onclick="showPage('contact');closeMenu()">Contact</a></li>
+        <li><a href="#menu" class="nav-order" onclick="showPage('menu');closeMenu()">Order Now</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===== HOME PAGE ===== -->
+  <section class="page active" id="home">
+    <div class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <p class="hero-tag">Est. in Inuvik, NT</p>
+        <h1>Where Every Meal<br/><em>Feels Like Home</em></h1>
+        <p class="hero-sub">Dine-in · Takeaway · No-contact Delivery<br/>108 MacKenzie Rd, Inuvik, NT X0E 0A5</p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="showPage('menu')">Browse Menu</button>
+          <button class="btn-outline" onclick="showPage('contact')">Find Us</button>
+        </div>
+        <div class="hero-badges">
+          <div class="badge"><i class="fas fa-star"></i> 4.3 Rating</div>
+          <div class="badge"><i class="fas fa-users"></i> 243 Reviews</div>
+          <div class="badge"><i class="fas fa-dollar-sign"></i> $20–30 pp</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="features-strip">
+      <div class="feature"><i class="fas fa-utensils"></i><span>Dine-In</span></div>
+      <div class="feature"><i class="fas fa-shopping-bag"></i><span>Takeaway</span></div>
+      <div class="feature"><i class="fas fa-box"></i><span>Delivery</span></div>
+      <div class="feature"><i class="fas fa-phone"></i><span>+1 867-777-2727</span></div>
+    </div>
+
+    <div class="section-wrap">
+      <div class="section-label">Our Story</div>
+      <h2 class="section-title">A Taste of Warmth<br/>in the North</h2>
+      <p class="section-body">Nestled in the heart of Inuvik, The Roost brings together bold flavours, hearty comfort food, and warm Northern hospitality. From crispy double bacon cheeseburgers to elegant shrimp dishes and authentic Chinese classics — there's something for every craving.</p>
+      <button class="btn-primary" onclick="showPage('about')">Our Story</button>
+    </div>
+
+    <div class="reviews-wrap">
+      <div class="section-label">What Guests Say</div>
+      <h2 class="section-title">Loved by Locals</h2>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p>"Amazing double bacon cheeseburger! The baked poutine was very good. Friendly staff. Definitely recommend!"</p>
+          <span class="reviewer">— Kellie Ivy</span>
+        </div>
+        <div class="review-card">
+          <p class="review-stars">★★★★★</p>
+          <p>"Perfectly cooked shrimp, tender chicken, complemented by fresh crispy vegetables. Thoroughly impressed!"</p>
+          <span class="reviewer">— Shaoyang Dong</span>
+        </div>
+        <div class="review-card">
+          <p class="review-stars">★★★★★</p>
+          <p>"The Chinese food here is superb — chicken fried rice, beef chop suey, deep fried shrimp. Highly recommended!"</p>
+          <span class="reviewer">— Huron Lee</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-banner">
+      <h2>Ready to Order?</h2>
+      <p>Call us or place your order online today!</p>
+      <div class="cta-btns">
+        <button class="btn-primary" onclick="openOrderModal()">Order Online</button>
+        <a class="btn-outline" href="tel:+18677772727"><i class="fas fa-phone"></i> Call Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MENU PAGE ===== -->
+  <section class="page" id="menu">
+    <div class="page-hero short-hero">
+      <div class="page-hero-overlay"></div>
+      <div class="page-hero-content">
+        <p class="hero-tag">Fresh & Flavourful</p>
+        <h1>Our Menu</h1>
+      </div>
+    </div>
+
+    <div class="menu-wrap">
+      <div class="menu-tabs">
+        <button class="tab-btn active" onclick="filterMenu('all',this)">All</button>
+        <button class="tab-btn" onclick="filterMenu('burgers',this)">Burgers</button>
+        <button class="tab-btn" onclick="filterMenu('chinese',this)">Chinese</button>
+        <button class="tab-btn" onclick="filterMenu('seafood',this)">Seafood</button>
+        <button class="tab-btn" onclick="filterMenu('sides',this)">Sides</button>
+        <button class="tab-btn" onclick="filterMenu('drinks',this)">Drinks</button>
+      </div>
+
+      <div class="menu-grid" id="menu-grid">
+
+        <div class="menu-card" data-cat="burgers">
+          <div class="menu-img" style="background:#c9a96e">🍔</div>
+          <div class="menu-info">
+            <h3>Double Bacon Cheeseburger</h3>
+            <p>Two juicy beef patties, crispy bacon, melted cheese, fresh lettuce & house sauce</p>
+            <div class="menu-footer">
+              <span class="price">$18.99</span>
+              <button class="add-order" onclick="openOrderModal('Double Bacon Cheeseburger','$18.99')">Order</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-cat="burgers">
+          <div class="menu-img" style="background:#b5875a">🥩</div>
+          <div class="menu-info">
+            <h3>Classic Beef Burger</h3>
+            <p>Hand-pressed patty, caramelised onions, pickles, mustard, on a brioche bun</p>
+            <div class="menu-footer">
+              <span class="price">$14.99</span>
+              <button class="add-order" onclick="openOrderModal('Classic Beef Burger','$14.99')">Order</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-cat="chinese">
+          <div class="menu-img" style="background:#d4a55e">🍳</div>
+          <div class="menu-info">
+            <h3>Chicken Fried Rice</h3>
+            <p>Wok-tossed rice with tender chicken, mixed veggies, soy sauce & egg</p>
+            <div class="menu-footer">
+              <span class="price">$16.99</span>
+              <button class="add-order" onclick="openOrderModal('Chicken Fried Rice','$16.99')">Order</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-cat="chinese">
+          <div class="menu-img" style="background:#c08a50">🥢</div>
+          <div class="menu-info">
+            <h3>Beef Chop Suey</h3>
+            <p>Tender beef strips with crisp vegetables in a rich savoury sauce</p>
+            <div class="menu-footer">
+              <span class="price">$17.99</span>
+              <button class="add-order" onclick="openOrderModal('Beef Chop Suey','$17.99')">Order</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-cat="seafood">
+          <div class="menu-img" style="background:#a8c5da">🍤</div>
+          <div class="menu-info">
+            <h3>Deep Fried Shrimp</h3>
+            <p>Golden crispy shrimp served with house dipping sauce & lemon wedge</p>
+            <div class="menu-footer">
+              <span class="price">$21.99</span>
+              <button class="add-order" onclick="openOrderModal('Deep Fried Shrimp','$21.99')">Order</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-cat="seafood">
+          <div class="menu-img" style="background:#8fb8d0">🦐</div>
+          <div class="menu-info">
+            <h3>Garlic Butter Shrimp</h3>
+            <p>Succulent shrimp sautéed in rich garlic butter with herbs, served over rice</p>
+            <div class="menu-footer">
+              <span class="price">$23.99</span>
+              <button class="add-order" onclick="openOrderModal('Garlic Butter Shrimp','$23.99')">Order</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-cat="sides">
+          <div class="menu-img" style="background:#c9b47a">🍟</div>
+          <div class="menu-info">
+            <h3>Seasoned Fries</h3>
+            <p>Golden crispy fries seasoned with our signature spice blend — enough for two!</p>
+            <div class="menu-footer">
+              <span class="price">$6.99</span>
+              <button class="add-order" onclick="openOrderModal('Seasoned Fries','$6.99')">Order</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-cat="sides">
+          <div class="menu-img" style="background:#c4a87c">🧀</div>
+          <div class="menu-info">
+            <h3>Baked Poutine</h3>
+            <p>Oven-baked fries, cheese curds, rich gravy — a Northern comfort favourite</p>
+            <div class="menu-footer">
+              <span class="price">$10.99</span>
+              <button class="add-order" onclick="openOrderModal('Baked Poutine','$10.99')">Order</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-cat="drinks">
+          <div class="menu-img" style="background:#e0c090">☕</div>
+          <div class="menu-info">
+            <h3>Fresh Brewed Coffee</h3>
+            <p>House blend, smooth and rich — the perfect Northern warmer</p>
+            <div class="menu-footer">
+              <span class="price">$3.49</span>
+              <button class="add-order" onclick="openOrderModal('Fresh Brewed Coffee','$3.49')">Order</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-cat="drinks">
+          <div class="menu-img" style="background:#f0d9b0">🥤</div>
+          <div class="menu-info">
+            <h3>Fresh Lemonade</h3>
+            <p>House-squeezed lemonade with mint — refreshing and light</p>
+            <div class="menu-footer">
+              <span class="price">$4.49</span>
+              <button class="add-order" onclick="openOrderModal('Fresh Lemonade','$4.49')">Order</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT PAGE ===== -->
+  <section class="page" id="about">
+    <div class="page-hero short-hero">
+      <div class="page-hero-overlay"></div>
+      <div class="page-hero-content">
+        <p class="hero-tag">Our Story</p>
+        <h1>About The Roost</h1>
+      </div>
+    </div>
+
+    <div class="about-wrap">
+      <div class="about-grid">
+        <div class="about-text">
+          <div class="section-label">Who We Are</div>
+          <h2 class="section-title">A Northern Home<br/>for Good Food</h2>
+          <p>The Roost Restaurant has been serving the Inuvik community with warmth, flavour, and heart. Situated at 108 MacKenzie Road, we've become the go-to spot for locals and travellers alike seeking a satisfying meal in the heart of the Northwest Territories.</p>
+          <p>Our kitchen blends the best of comfort food and international cuisine — from our legendary double bacon cheeseburgers to authentic Chinese dishes and fresh seafood. Every plate is prepared with care, using quality ingredients and time-tested recipes.</p>
+          <p>We take pride in our friendly, attentive service. Guests like Julia make every visit a personal experience. Whether you're dropping in for a quick lunch or settling in for a long dinner, you'll always feel welcome at The Roost.</p>
+        </div>
+        <div class="about-facts">
+          <div class="fact-card"><span class="fact-num">4.3★</span><span>Google Rating</span></div>
+          <div class="fact-card"><span class="fact-num">243</span><span>Happy Reviews</span></div>
+          <div class="fact-card"><span class="fact-num">3</span><span>Cuisines Served</span></div>
+          <div class="fact-card"><span class="fact-num">104</span><span>Guest Photos</span></div>
+        </div>
+      </div>
+
+      <div class="values-strip">
+        <div class="value"><div class="val-icon">🍽️</div><h3>Quality Food</h3><p>Every dish made fresh with quality ingredients and authentic recipes.</p></div>
+        <div class="value"><div class="val-icon">❤️</div><h3>Warm Hospitality</h3><p>Friendly staff committed to making every guest feel at home.</p></div>
+        <div class="value"><div class="val-icon">🌍</div><h3>Diverse Menu</h3><p>From hearty burgers to Chinese classics and fresh seafood.</p></div>
+        <div class="value"><div class="val-icon">📦</div><h3>Easy Ordering</h3><p>Dine-in, takeaway, or no-contact delivery — your choice.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GALLERY PAGE ===== -->
+  <section class="page" id="gallery">
+    <div class="page-hero short-hero">
+      <div class="page-hero-overlay"></div>
+      <div class="page-hero-content">
+        <p class="hero-tag">Visual Feast</p>
+        <h1>Gallery</h1>
+      </div>
+    </div>
+
+    <div class="gallery-wrap">
+      <div class="section-label center">104+ Guest Photos</div>
+      <h2 class="section-title center">A Glimpse Inside</h2>
+      <div class="gallery-grid">
+        <div class="gal-item tall" style="background:linear-gradient(135deg,#8B4513,#D2691E)"><span>🍔</span><p>Burgers</p></div>
+        <div class="gal-item" style="background:linear-gradient(135deg,#2E6B8A,#5BA3C9)"><span>🍤</span><p>Seafood</p></div>
+        <div class="gal-item" style="background:linear-gradient(135deg,#B8860B,#DAA520)"><span>🍳</span><p>Chinese Classics</p></div>
+        <div class="gal-item wide" style="background:linear-gradient(135deg,#8B6914,#C9A840)"><span>🧀</span><p>Poutine</p></div>
+        <div class="gal-item" style="background:linear-gradient(135deg,#556B2F,#8FBC8F)"><span>🥗</span><p>Fresh Veggies</p></div>
+        <div class="gal-item tall" style="background:linear-gradient(135deg,#8B3A3A,#C56060)"><span>🥩</span><p>Classic Cuts</p></div>
+        <div class="gal-item" style="background:linear-gradient(135deg,#4B6F8C,#7AADC9)"><span>🦐</span><p>Shrimp</p></div>
+        <div class="gal-item wide" style="background:linear-gradient(135deg,#6B4226,#A0643C)"><span>🍟</span><p>Seasoned Fries</p></div>
+        <div class="gal-item" style="background:linear-gradient(135deg,#2C5364,#4A8FA8)"><span>🏠</span><p>Our Space</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT PAGE ===== -->
+  <section class="page" id="contact">
+    <div class="page-hero short-hero">
+      <div class="page-hero-overlay"></div>
+      <div class="page-hero-content">
+        <p class="hero-tag">Get In Touch</p>
+        <h1>Contact Us</h1>
+      </div>
+    </div>
+
+    <div class="contact-wrap">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="section-label">Visit Us</div>
+          <h2 class="section-title">We'd Love<br/>to See You</h2>
+          <div class="info-items">
+            <div class="info-item">
+              <i class="fas fa-map-marker-alt"></i>
+              <div><strong>Address</strong><p>108 MacKenzie Rd, Inuvik<br/>NT X0E 0A5, Canada</p></div>
+            </div>
+            <div class="info-item">
+              <i class="fas fa-phone"></i>
+              <div><strong>Phone</strong><p><a href="tel:+18677772727">+1 867-777-2727</a></p></div>
+            </div>
+            <div class="info-item">
+              <i class="fas fa-clock"></i>
+              <div><strong>Hours</strong><p>Open · Closes 11:30 PM</p></div>
+            </div>
+            <div class="info-item">
+              <i class="fab fa-facebook"></i>
+              <div><strong>Facebook</strong><p><a href="https://facebook.com" target="_blank">facebook.com/theroost</a></p></div>
+            </div>
+          </div>
+          <div class="contact-social">
+            <a href="https://wa.me/18677772727" class="soc-btn whatsapp" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+            <a href="https://facebook.com" class="soc-btn facebook" target="_blank"><i class="fab fa-facebook-f"></i> Facebook</a>
+          </div>
+        </div>
+
+        <div class="contact-form-wrap">
+          <h3>Send a Message</h3>
+          <form class="contact-form" onsubmit="submitContactForm(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Your Name</label>
+                <input type="text" placeholder="Jane Smith" required/>
+              </div>
+              <div class="form-group">
+                <label>Email</label>
+                <input type="email" placeholder="jane@example.com" required/>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Phone (optional)</label>
+              <input type="tel" placeholder="+1 867 000 0000"/>
+            </div>
+            <div class="form-group">
+              <label>Message</label>
+              <textarea rows="5" placeholder="Reservation request, feedback, or questions..." required></textarea>
+            </div>
+            <button type="submit" class="btn-primary full-width">Send Message</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="map-embed">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2293.0!2d-133.7235!3d68.3606!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5118dbdd5e6e7d3f%3A0x1234!2s108+MacKenzie+Rd%2C+Inuvik%2C+NT+X0E+0A5!5e0!3m2!1sen!2sca!4v1"
+          width="100%" height="350" style="border:0;border-radius:12px;" allowfullscreen="" loading="lazy">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="logo-icon">🐦</span>
+        <span class="footer-name">The Roost Restaurant</span>
+        <p>108 MacKenzie Rd, Inuvik, NT X0E 0A5</p>
+        <p>Open · Closes 11:30 PM</p>
+      </div>
+      <div class="footer-links">
+        <strong>Quick Links</strong>
+        <a href="#home"    onclick="showPage('home')">Home</a>
+        <a href="#menu"    onclick="showPage('menu')">Menu</a>
+        <a href="#about"   onclick="showPage('about')">About</a>
+        <a href="#gallery" onclick="showPage('gallery')">Gallery</a>
+        <a href="#contact" onclick="showPage('contact')">Contact</a>
+      </div>
+      <div class="footer-contact">
+        <strong>Contact</strong>
+        <a href="tel:+18677772727">+1 867-777-2727</a>
+        <a href="https://facebook.com" target="_blank">facebook.com/theroost</a>
+        <button class="btn-primary sm-btn" onclick="openOrderModal()">Order Now</button>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 The Roost Restaurant · Inuvik, NT · All Rights Reserved</p>
+    </div>
+  </footer>
+
+  <!-- ===== FLOATING BUTTONS ===== -->
+  <!-- WhatsApp Floating Button -->
+  <a href="https://wa.me/18677772727?text=Hello%20The%20Roost!%20I%20would%20like%20to%20place%20an%20order."
+     class="float-btn whatsapp-float"
+     target="_blank"
+     aria-label="Chat on WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+    <span class="float-tooltip">Chat on WhatsApp</span>
+  </a>
+
+  <!-- Facebook Floating Button -->
+  <a href="https://facebook.com"
+     class="float-btn facebook-float"
+     target="_blank"
+     aria-label="Message on Facebook">
+    <i class="fab fa-facebook-f"></i>
+    <span class="float-tooltip">Message on Facebook</span>
+  </a>
+
+  <!-- ===== ORDER MODAL ===== -->
+  <div class="modal-overlay" id="orderModal" onclick="closeOrderModal(event)">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeOrderModal()">✕</button>
+      <div class="modal-header">
+        <span>🐦</span>
+        <h2>Place Your Order</h2>
+        <p>We'll confirm via WhatsApp or phone</p>
+      </div>
+      <form class="order-form" onsubmit="submitOrder(event)">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" id="o-name" placeholder="Jane Smith" required/>
+        </div>
+        <div class="form-group">
+          <label>Phone / WhatsApp</label>
+          <input type="tel" id="o-phone" placeholder="+1 867 000 0000" required/>
+        </div>
+        <div class="form-group">
+          <label>Order Type</label>
+          <select id="o-type">
+            <option value="Dine-In">Dine-In</option>
+            <option value="Takeaway">Takeaway</option>
+            <option value="Delivery">Delivery</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>What would you like? <span id="modal-item-hint"></span></label>
+          <textarea id="o-items" rows="4" placeholder="e.g. 2x Double Bacon Cheeseburger, 1x Baked Poutine, 1x Lemonade..." required></textarea>
+        </div>
+        <div class="form-group">
+          <label>Special Requests</label>
+          <input type="text" id="o-notes" placeholder="Allergies, extra sauce, etc."/>
+        </div>
+        <div class="order-actions">
+          <button type="submit" class="btn-primary full-width">Send Order via WhatsApp</button>
+          <a href="tel:+18677772727" class="btn-outline full-width"><i class="fas fa-phone"></i> Call to Order</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
